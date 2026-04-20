@@ -82,24 +82,24 @@ Ejemplos:
 GRAMATICA 1: S -> SS+ | SS* | a
 
 Items validos:
-  S -> . S
-  S -> . a
-  S -> S . S +
-  S -> S . S *
-  S -> S S . +
-  S -> S S . *
+  - S -> . S
+  - S -> . a
+  - S -> S . S +
+  - S -> S . S *
+  - S -> S S . +
+  - S -> S S . *
 
 Ejemplo de entrada:
-  S -> . S
+  - S -> . S
 
 Resultado esperado:
   ITEMS INICIALES:
     1. S -> . S
   
   PROCESO DE CERRADURA:
-    Iteracion 1: Agregando S -> . S S +
-    Iteracion 1: Agregando S -> . S S *
-    Iteracion 1: Agregando S -> . a
+    - Iteracion 1: Agregando S -> . S S +
+    - Iteracion 1: Agregando S -> . S S *
+    - Iteracion 1: Agregando S -> . a
   
   CONJUNTO FINAL DE CERRADURA:
     1. S -> . S
@@ -114,23 +114,23 @@ Resultado esperado:
 GRAMATICA 2: S -> (S) | eps
 
 Items validos:
-  S -> . ( S )
-  S -> ( . S )
-  S -> ( S . )
-  S -> ( S ) .
-  S -> . eps
-  S -> eps .
+  - S -> . ( S )
+  - S -> ( . S )
+  - S -> ( S . )
+  - S -> ( S ) .
+  - S -> . eps
+  - S -> eps .
 
 Ejemplo de entrada:
-  S -> ( . S )
+  - S -> ( . S )
 
 Resultado esperado:
   ITEMS INICIALES:
     1. S -> ( . S )
   
   PROCESO DE CERRADURA:
-    Iteracion 1: Agregando S -> . ( S )
-    Iteracion 1: Agregando S -> . eps
+    - Iteracion 1: Agregando S -> . ( S )
+    - Iteracion 1: Agregando S -> . eps
   
   CONJUNTO FINAL DE CERRADURA:
     1. S -> ( . S )
@@ -144,23 +144,23 @@ Resultado esperado:
 GRAMATICA 3: S -> L; L -> aL | a
 
 Items validos:
-  S -> . L
-  S -> L .
-  L -> . a L
-  L -> . a
-  L -> a . L
-  L -> a L .
+  - S -> . L
+  - S -> L .
+  - L -> . a L
+  - L -> . a
+  - L -> a . L
+  - L -> a L .
 
 Ejemplo de entrada:
-  S -> . L
+  - S -> . L
 
 Resultado esperado:
   ITEMS INICIALES:
     1. S -> . L
   
   PROCESO DE CERRADURA:
-    Iteracion 1: Agregando L -> . a L
-    Iteracion 1: Agregando L -> . a
+    - Iteracion 1: Agregando L -> . a L
+    - Iteracion 1: Agregando L -> . a
   
   CONJUNTO FINAL DE CERRADURA:
     1. S -> . L
@@ -174,51 +174,51 @@ Resultado esperado:
 GRAMATICA 4: E -> TE'; E' -> +TE' | eps; T -> FT'; T' -> *FT' | eps; F -> (E) | id
 
 Items validos para E:
-  E -> . T E'
-  E -> T . E'
-  E -> T E' .
+  - E -> . T E'
+  - E -> T . E'
+  - E -> T E' .
 
 Items validos para E':
-  E' -> . + T E'
-  E' -> + . T E'
-  E' -> + T . E'
-  E' -> + T E' .
-  E' -> . eps
-  E' -> eps .
+  - E' -> . + T E'
+  - E' -> + . T E'
+  - E' -> + T . E'
+  - E' -> + T E' .
+  - E' -> . eps
+  - E' -> eps .
 
 Items validos para T:
-  T -> . F T'
-  T -> F . T'
-  T -> F T' .
+  - T -> . F T'
+  - T -> F . T'
+  - T -> F T' .
 
 Items validos para T':
-  T' -> . * F T'
-  T' -> * . F T'
-  T' -> * F . T'
-  T' -> * F T' .
-  T' -> . eps
-  T' -> eps .
+  - T' -> . * F T'
+  - T' -> * . F T'
+  - T' -> * F . T'
+  - T' -> * F T' .
+  - T' -> . eps
+  - T' -> eps .
 
 Items validos para F:
-  F -> . ( E )
-  F -> ( . E )
-  F -> ( E . )
-  F -> ( E ) .
-  F -> . i d
-  F -> i . d
-  F -> i d .
+  - F -> . ( E )
+  - F -> ( . E )
+  - F -> ( E . )
+  - F -> ( E ) .
+  - F -> . i d
+  - F -> i . d
+  - F -> i d .
 
 Ejemplo de entrada:
-  E -> . T E'
+  - E -> . T E'
 
 Resultado esperado:
   ITEMS INICIALES:
     1. E -> . T E'
   
   PROCESO DE CERRADURA:
-    Iteracion 1: Agregando T -> . F T'
-    Iteracion 2: Agregando F -> . ( E )
-    Iteracion 2: Agregando F -> . i d
+    - Iteracion 1: Agregando T -> . F T'
+    - Iteracion 2: Agregando F -> . ( E )
+    - Iteracion 2: Agregando F -> . i d
   
   CONJUNTO FINAL DE CERRADURA:
     1. E -> . T E'
